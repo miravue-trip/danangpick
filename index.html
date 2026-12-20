@@ -239,7 +239,7 @@ img{display:block}
 
 /* ---------- map view ---------- */
 .map-toolbar{position:sticky; top:61px; z-index:40; background:rgba(250,244,234,.95); backdrop-filter:blur(10px); padding-top:6px; border-bottom:1px solid var(--line2)}
-#map{position:relative; height:calc(100dvh - 62px - 52px - var(--tabbar-h) - 14px); min-height:360px; width:100%; background:#E8E2D4; z-index:1}
+#map{position:relative; height:calc(100dvh - 170px - var(--tabbar-h)); min-height:320px; width:100%; background:#E8E2D4; z-index:1}
 .leaflet-container{font-family:inherit; background:#E8E2D4}
 .leaflet-control-attribution{font-size:9px !important; background:rgba(255,253,249,.8) !important}
 .dp-pin{background:none; border:none}
@@ -1021,7 +1021,17 @@ function switchTab(tab){
     b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   window.scrollTo({top:0, behavior:'instant'});
-  if (tab === 'map'){ ensureMap(); }
+  if (tab === 'map'){ fitMapHeight(); ensureMap(); }
+}
+function fitMapHeight(){
+  const tb = document.querySelector('.map-toolbar');
+  const mapEl = document.getElementById('map');
+  if (!tb || !mapEl) return;
+  const tabbarEl = document.querySelector('.tabbar');
+  const tabH = tabbarEl ? tabbarEl.getBoundingClientRect().height : 66;
+  const h = Math.max(320, Math.round(window.innerHeight - tb.getBoundingClientRect().bottom - tabH - 8));
+  mapEl.style.height = h + 'px';
+  if (state.map) state.map.invalidateSize();
 }
 function scrollToId(id){
   setTimeout(() => {
@@ -1324,10 +1334,12 @@ function setMapRegion(id){
 }
 function ensureMap(){
   if (state.mapInited) {
+    fitMapHeight();
     if (state.leafletReady && state.map) setTimeout(() => state.map.invalidateSize(), 60);
     return;
   }
   state.mapInited = true;
+  fitMapHeight();
   if (window.L && typeof L.map === 'function'){
     try{ initLeafletMap(); return; }catch(e){ console.warn('Leaflet init failed', e); }
   }
@@ -1523,6 +1535,9 @@ function init(){
   renderSpotList();
   renderMarket();
   // ESC로 시트 닫기
+  window.addEventListener('resize', () => {
+    if (state.tab === 'map'){ fitMapHeight(); if (state.leafletReady && state.map) state.map.invalidateSize(); }
+  });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape'){
       if (!document.getElementById('askSheet').hidden) closeAsk();
