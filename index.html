@@ -166,8 +166,7 @@ img{display:block}
 .site-foot b{color:var(--green); font-family:'Outfit',sans-serif; font-weight:800}
 
 /* ---------- filter chips ---------- */
-.chips{display:flex; gap:8px; overflow-x:auto; padding:4px 16px 8px; scrollbar-width:none}
-.chips::-webkit-scrollbar{display:none}
+.chips{display:flex; flex-wrap:wrap; gap:8px; padding:4px 16px 8px}
 .chip{
   flex:none; padding:8px 13px; border-radius:999px; border:1px solid var(--line); background:#fff;
   font-size:12.5px; font-weight:700; color:var(--ink2); white-space:nowrap; letter-spacing:-.01em;
@@ -232,6 +231,11 @@ img{display:block}
 .empty-state{padding:40px 20px; text-align:center; color:var(--muted); font-size:13px}
 .empty-state b{display:block; font-size:15px; color:var(--ink); margin-bottom:6px}
 .empty-state button{margin-top:12px; border:none; background:var(--green); color:#fff; font-weight:800; padding:10px 16px; border-radius:12px; font-size:12.5px}
+.empty-state.when-empty{padding:28px 16px 10px}
+.near-head{padding:2px 2px 0}
+.near-head b{display:block; font-size:14px; font-weight:900; letter-spacing:-.03em; color:var(--ink)}
+.near-head small{display:block; margin-top:3px; font-size:11.5px; color:var(--muted); font-weight:600; line-height:1.5}
+.mini-tag.match{color:#8A6420; background:#F6ECD8}
 
 /* ---------- map view ---------- */
 .map-toolbar{position:sticky; top:61px; z-index:40; background:rgba(250,244,234,.95); backdrop-filter:blur(10px); padding-top:6px; border-bottom:1px solid var(--line2)}
@@ -500,7 +504,7 @@ img{display:block}
           <span class="lead"><span class="ico">⏰</span><span>브레이크타임 없음<small>오후 2~5시에 문 닫는 가게 거르기</small></span></span><span class="arrow">›</span>
         </button>
         <button class="sit-btn" onclick="goSpots({situation:'chat'})">
-          <span class="lead"><span class="ico">💬</span><span>Zalo / 페메 문의<small>오늘 여는지 한 줄로 물어볼 수 있는 곳</small></span></span><span class="arrow">›</span>
+          <span class="lead"><span class="ico">💬</span><span>Zalo / 메신저 문의<small>오늘 여는지 한 줄로 물어볼 수 있는 곳</small></span></span><span class="arrow">›</span>
         </button>
       </div>
     </section>
@@ -726,7 +730,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 홀 좌석 · 비 오는 날 OK',
     langs:['베트남어','영어','한국어 메뉴'], price:'1인 15만~30만동대',
     phone:'+84 236 368 9005', chat:'Zalo', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_rolls_noodles.jpg', photoNote:'다낭 여행 실사 (대표 이미지)',
+    photo:'assets/photo_rolls_noodles.jpg', photoNote:'직접 찍은 다낭 실사',
     editor:true, verifiedAt:'2026-12-20'
   },
   {
@@ -738,7 +742,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 시설 · 루프탑 수영장은 우천 시 제한될 수 있음',
     langs:['베트남어','영어'], price:'객실 요금은 아고다에서 확인',
     phone:'+84 236 375 5999', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_tms_hotel.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
   },
   {
     id:'my-khe-beach', name:'Mỹ Khê Beach', kr:'미케비치 해변', region:'mykhe', category:'Attraction',
@@ -749,7 +753,7 @@ const SPOTS = [
     rainy:'no', rainyNote:'야외 해변 · 비 오는 날엔 실내 스팟 추천',
     langs:['베트남어','영어 안내판'], price:'무료',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_my_khe_beach.jpg', photoNote:'직접 찍은 다낭 실사', editor:false, verifiedAt:'2026-12-20'
   },
   {
     id:'banh-xeo-ba-duong', name:'Bánh xèo Bà Dưỡng', kr:'반쎄오 바즈엉', region:'hancity', category:'Restaurant',
@@ -760,7 +764,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'지붕 있는 좌석 · 비 오는 날 손님이 더 많아짐',
     langs:['베트남어','영어'], price:'1인 6만~12만동대',
     phone:'+84 236 387 3168', chat:'Zalo', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:true, verifiedAt:'2026-12-20'
+    photo:'assets/photo_banh_xeo.jpg', photoNote:'대표 이미지 · Google Maps', editor:true, verifiedAt:'2026-12-20'
   },
   {
     id:'cho-han', name:'Chợ Hàn', kr:'한시장', region:'hancity', category:'Shopping',
@@ -771,7 +775,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 시장 · 지붕 있어 비 피하기 좋음',
     langs:['베트남어','영어','한국어 일부 상인'], price:'기념품 3만~20만동대',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_night_market.jpg', photoNote:'다낭 여행 실사 (대표 이미지)',
+    photo:'assets/photo_cho_han.jpg', photoNote:'대표 이미지 · Google Maps',
     editor:false, verifiedAt:'2026-12-20'
   },
   {
@@ -783,7 +787,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 2층 좌석 · 강변 창가',
     langs:['베트남어','영어 메뉴'], price:'4만~6만동대',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_cong_bach_dang.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
   },
   {
     id:'cau-rong', name:'Cầu Rồng', kr:'용다리', region:'hancity', category:'Attraction',
@@ -794,7 +798,7 @@ const SPOTS = [
     rainy:'partial', rainyNote:'야외 다리 · 비 오면 우비 필요, 강풍 시 퍼포먼스 취소 가능',
     langs:['베트남어','영어 안내판'], price:'무료',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_cau_rong.jpg', photoNote:'직접 찍은 다낭 실사', editor:false, verifiedAt:'2026-12-20'
   },
   {
     id:'bikini-bottom', name:'Bikini Bottom Express', kr:'비키니 보텀 익스프레스', region:'anthuong', category:'Restaurant',
@@ -805,7 +809,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 좌석 · 비 오는 날 OK',
     langs:['베트남어','영어 메뉴'], price:'1인 15만~25만동대',
     phone:'', chat:'메신저', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_local_table.jpg', photoNote:'다낭 여행 실사 (대표 이미지)',
+    photo:'assets/photo_bikini_bottom.jpg', photoNote:'대표 이미지 · Google Maps',
     editor:false, verifiedAt:'2026-12-20'
   },
   {
@@ -815,9 +819,9 @@ const SPOTS = [
     desc:'안트엉 한복판의 스파. 카카오톡 ID(lspadanang)로 한국어 상담과 예약이 가능해 비 오는 날 당일 마사지 예약에 좋다.',
     hours:'예약제 운영 (카카오톡 공지 확인)', noBreak:false, closed:'카카오톡·전화로 확인',
     rainy:'ok', rainyNote:'실내 스파 · 비 오는 날 OK',
-    langs:['베트남어','영어','한국어(카톡 상담)'], price:'시술별 상이 · 카톡 문의',
+    langs:['베트남어','영어','한국어(카카오톡 상담)'], price:'시술별 상이 · 카카오톡 문의',
     phone:'+84 905 017 047', chat:'Zalo', zalo:'', messenger:'', kakao:'lspadanang',
-    photo:'', photoNote:'', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_l_spa.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
   },
   {
     id:'cong-an-thuong', name:'Cộng Cà Phê An Thượng', kr:'꽁 카페 안트엉', region:'anthuong', category:'Cafe',
@@ -828,7 +832,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 좌석 · 비 오는 날 OK',
     langs:['베트남어','영어 메뉴'], price:'4만~6만동대',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_cong_an_thuong.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
   },
   {
     id:'hai-san-be-man', name:'Hải sản Bé Mặn', kr:'해산물 베멘', region:'sontra', category:'Restaurant',
@@ -839,7 +843,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'2층 실내 홀 · 비 오는 날 OK',
     langs:['베트남어','영어 메뉴'], price:'1인 20만~35만동대 (시가)',
     phone:'+84 905 207 848', chat:'Zalo', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:true, verifiedAt:'2026-12-20'
+    photo:'assets/photo_hai_san_be_man.jpg', photoNote:'대표 이미지 · Google Maps', editor:true, verifiedAt:'2026-12-20'
   },
   {
     id:'linh-ung', name:'Chùa Linh Ứng', kr:'린응사 (관세음보살상)', region:'sontra', category:'Attraction',
@@ -850,18 +854,18 @@ const SPOTS = [
     rainy:'partial', rainyNote:'전각·회랑은 비 피하기 가능, 해변 전망대는 야외',
     langs:['베트남어','영어 안내판'], price:'무료 (주차비 자율)',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_linh_ung.jpg', photoNote:'직접 찍은 다낭 실사', editor:false, verifiedAt:'2026-12-20'
   },
   {
     id:'banh-mi-phuong', name:'Bánh Mì Phượng', kr:'반미 프엉', region:'hoian', category:'Restaurant',
     badge:'Verified', likes:37, lat:15.878499, lng:108.332049,
     address:'2B Phan Châu Trinh, Hội An, Đà Nẵng',
-    desc:'호이안 대표 바인미 집. 2층 좌석이 있어 비 오는 날에도 앉아 먹기 좋다. 피크타임엔 대기가 길어 아침 일찍 가는 편이 낫다.',
+    desc:'호이안 대표 반미 집. 2층 좌석이 있어 비 오는 날에도 앉아 먹기 좋다. 피크타임엔 대기가 길어 아침 일찍 가는 편이 낫다.',
     hours:'매일 06:30–21:00 (일부 출처 21:30)', noBreak:true, closed:'연중무휴',
     rainy:'ok', rainyNote:'실내 2층 좌석 · 비 오는 날 OK',
     langs:['베트남어','영어 메뉴'], price:'2.5만~4.5만동',
     phone:'+84 905 743 773', chat:'Zalo', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:true, verifiedAt:'2026-12-20'
+    photo:'assets/photo_banh_mi_phuong.jpg', photoNote:'대표 이미지 · Google Maps', editor:true, verifiedAt:'2026-12-20'
   },
   {
     id:'reaching-out', name:'Reaching Out Tea House', kr:'리칭아웃 티하우스', region:'hoian', category:'Cafe',
@@ -872,7 +876,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 티룸 · 비 오는 날 OK',
     langs:['베트남어','영어 (수화·필기 주문)'], price:'메뉴판 확인',
     phone:'+84 235 391 0168', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_reaching_out.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
   },
   {
     id:'chua-cau', name:'Chùa Cầu', kr:'일본 다리 (쭈어꺼우)', region:'hoian', category:'Attraction',
@@ -883,7 +887,7 @@ const SPOTS = [
     rainy:'partial', rainyNote:'다리 위는 지붕 있음 · 비 오면 강변 범람 주의',
     langs:['베트남어','영어 안내판'], price:'20,000동 / 1인',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'', photoNote:'', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_chua_cau.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
   }
 ];
 
@@ -967,7 +971,7 @@ function likeBtnHTML(s){
     ${HEART_SVG}<span class="like-count">${likeCount(s)}</span></button>`;
 }
 
-function spotCardHTML(s){
+function spotCardHTML(s, matchReasons){
   const r = REGION_MAP[s.region], c = CATS[s.category];
   return `<article class="spot-card" data-spot="${s.id}" onclick="openSpot('${s.id}')">
     <div class="spot-thumb">
@@ -980,6 +984,7 @@ function spotCardHTML(s){
       <h3 class="spot-title">${esc(s.name)} <span class="kr">${esc(s.kr)}</span></h3>
       <p class="spot-desc">${esc(s.desc)}</p>
       <div class="tag-row">
+        ${(matchReasons || []).map(t => `<span class="mini-tag match">✓ ${esc(t)}</span>`).join('')}
         ${s.noBreak ? '<span class="mini-tag">⏰ 브레이크타임 없음</span>' : ''}
         ${s.chat ? `<span class="mini-tag coral">💬 ${s.chat} 문의</span>` : ''}
         ${s.rainy === 'no' ? '<span class="mini-tag muted">☔ 야외 스팟</span>' : ''}
@@ -1061,7 +1066,7 @@ function renderFilterChips(){
   const sits = [
     {id:'rainy', label:'🌧️ 비 오는 날 OK'},
     {id:'nobreak', label:'⏰ 브레이크타임 없음'},
-    {id:'chat', label:'💬 Zalo/페메 문의'}
+    {id:'chat', label:'💬 Zalo/메신저 문의'}
   ];
   document.getElementById('sitChips').innerHTML = sits.map(s =>
     `<button class="chip sit-chip ${state.situations.has(s.id) ? 'active' : ''}" onclick="toggleSituation('${s.id}')">${s.label}</button>`
@@ -1093,17 +1098,51 @@ function resetFilters(){
   state.region = 'all'; state.category = 'all'; state.situations.clear();
   renderFilterChips(); renderSpotList();
 }
+function activeFilterCount(){
+  let n = 0;
+  if (state.region !== 'all') n++;
+  if (state.category !== 'all') n++;
+  n += state.situations.size;
+  return n;
+}
+function spotMatchInfo(s){
+  const reasons = [];
+  let score = 0;
+  if (state.region !== 'all' && s.region === state.region){
+    score += 3; reasons.push('같은 동네 ' + REGION_MAP[s.region].name);
+  }
+  if (state.category !== 'all' && s.category === state.category){
+    score += 3; reasons.push('같은 카테고리 ' + s.category);
+  }
+  if (state.situations.has('rainy') && s.rainy === 'ok'){ score += 1; reasons.push('비 오는 날 OK'); }
+  if (state.situations.has('nobreak') && s.noBreak){ score += 1; reasons.push('브레이크타임 없음'); }
+  if (state.situations.has('chat') && s.chat){ score += 1; reasons.push(s.chat + ' 문의 가능'); }
+  return {score, reasons};
+}
+function nearMatchSpots(limit){
+  const total = activeFilterCount();
+  if (!total) return [];
+  return SPOTS.map(s => ({s, ...spotMatchInfo(s)}))
+    .filter(x => x.score > 0 && x.reasons.length < total)
+    .sort((a, b) => b.score - a.score || (b.s.likes || 0) - (a.s.likes || 0))
+    .slice(0, limit || 6);
+}
 function renderSpotList(){
   const list = filteredSpots();
   const rc = document.getElementById('resultCount');
   const regionName = REGION_MAP[state.region].name;
-  rc.innerHTML = `${regionName} · <b>${list.length}곳</b>`;
   const el = document.getElementById('spotList');
   if (!list.length){
-    el.innerHTML = `<div class="empty-state"><b>조건에 맞는 스팟이 없어요</b>필터를 하나씩 풀어 보세요.<br><button onclick="resetFilters()">필터 초기화</button></div>`;
+    const near = nearMatchSpots(6);
+    const total = activeFilterCount();
+    rc.innerHTML = `${regionName} · <b>0곳</b>` + (total > 1 ? ' · 조건이 너무 많아요' : '');
+    el.innerHTML = `<div class="empty-state when-empty"><b>선택한 조건을 모두 만족하는 스팟은 없어요</b>조건을 하나씩 풀어 보거나, 아래에서 일부만 맞는 가까운 스팟을 확인해 보세요.<br><button onclick="resetFilters()">필터 초기화</button></div>`
+      + (near.length ? `<div class="near-head"><b>💡 선택한 조건 일부만 맞는 가까운 스팟</b><small>같은 동네·같은 카테고리처럼 일부 조건만 맞는 곳이에요.</small></div>`
+        + near.map(x => spotCardHTML(x.s, x.reasons)).join('') : '');
     return;
   }
-  el.innerHTML = list.map(spotCardHTML).join('');
+  rc.innerHTML = `${regionName} · <b>${list.length}곳</b>`;
+  el.innerHTML = list.map(s => spotCardHTML(s)).join('');
 }
 
 function goSpots(opts){
@@ -1218,9 +1257,9 @@ function openAsk(id){
   const panel = document.getElementById('askSheetPanel');
   const links = [];
   if (s.zalo) links.push(`<a class="ask-link zalo" href="${s.zalo}" target="_blank" rel="noopener">Zalo 열기</a>`);
-  else links.push(`<button class="ask-link slot" onclick="toast('Zalo 링크 슬롯이 비어 있어요 — spots 데이터의 zalo 값에 링크를 넣으면 열립니다.', 2800)">Zalo 링크 슬롯</button>`);
+  else links.push(`<button class="ask-link slot" onclick="toast('Zalo 링크는 아직 준비 중이에요. 전화나 구글맵으로 확인해 보세요.', 2800)">Zalo 준비 중</button>`);
   if (s.messenger) links.push(`<a class="ask-link mess" href="${s.messenger}" target="_blank" rel="noopener">Messenger 열기</a>`);
-  else links.push(`<button class="ask-link slot" onclick="toast('메신저 링크 슬롯이 비어 있어요 — spots 데이터의 messenger 값에 링크를 넣으면 열립니다.', 2800)">메신저 링크 슬롯</button>`);
+  else links.push(`<button class="ask-link slot" onclick="toast('메신저 링크는 아직 준비 중이에요. 전화나 구글맵으로 확인해 보세요.', 2800)">메신저 준비 중</button>`);
   if (s.phone) links.push(`<a class="ask-link tel" href="tel:${s.phone.replace(/\s/g,'')}">📞 ${esc(s.phone)}</a>`);
   links.push(`<a class="ask-link map" href="${mapUrl(s)}" target="_blank" rel="noopener">📍 구글맵 열기</a>`);
 
@@ -1423,14 +1462,14 @@ function openAff(kind, key){
   const url = affUrl(kind, key);
   const label = kind === 'agoda' ? '아고다' : kind === 'coupang' ? '쿠팡 파트너스' : kind === 'naverTravel' ? '네이버 여행 커넥트' : '네이버 쇼핑 커넥트';
   if (!url){
-    toast(`${label} 링크 슬롯이 비어 있어요 — index.html 맨 위 AFFILIATE_LINKS에 링크를 넣으면 바로 열립니다.`, 3000);
+    toast(`${label} 제휴 링크는 아직 준비 중이에요.`, 2400);
     return;
   }
   window.open(url, '_blank', 'noopener');
 }
 function affBtn(kind, key, label, cls){
   const url = affUrl(kind, key);
-  return `<button class="aff-btn ${cls} ${url ? '' : 'slot'}" onclick="openAff('${kind}','${key}')" title="${url ? '' : '링크 슬롯 — AFFILIATE_LINKS에 링크를 넣어 주세요'}">${label}</button>`;
+  return `<button class="aff-btn ${cls} ${url ? '' : 'slot'}" onclick="openAff('${kind}','${key}')" title="${url ? '' : '제휴 링크 준비 중'}">${label}</button>`;
 }
 function renderMarket(){
   // 준비물 (쿠팡 / 네이버 쇼핑)
@@ -1470,7 +1509,7 @@ function renderMarket(){
     const head = block.querySelector('.aff-head');
     const note = document.createElement('span');
     note.className = 'aff-slot-note';
-    note.textContent = `링크 슬롯 ${n}개 · AFFILIATE_LINKS에서 설정`;
+    note.textContent = `제휴 링크 준비 중 ${n}개`;
     head.appendChild(note);
   });
 }
