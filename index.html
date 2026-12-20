@@ -161,6 +161,7 @@ img{display:block}
 .mood-strip .tall{grid-row:span 1}
 
 .disclosure-line{font-size:10.5px; color:var(--muted); line-height:1.55; letter-spacing:-.01em}
+.disclosure-line.travel{margin:10px 0 0; padding:8px 10px; border-radius:10px; background:var(--green-soft); border-left:3px solid var(--green); color:var(--green); font-size:11px; font-weight:700}
 .disclosure-box{margin:18px 16px 0; padding:12px 14px; border-radius:14px; background:#F4EDE0; border:1px dashed var(--line); font-size:11px; color:#6C756D; line-height:1.6}
 .site-foot{padding:20px 16px 26px; text-align:center; color:var(--muted); font-size:10.5px; line-height:1.7}
 .site-foot b{color:var(--green); font-family:'Outfit',sans-serif; font-weight:800}
@@ -302,6 +303,7 @@ img{display:block}
 .good .txt{flex:1; min-width:0}
 .good .txt b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
 .good .txt small{display:block; font-size:11px; color:var(--muted); line-height:1.4; margin-top:2px}
+.good .txt .tour-price{display:inline-block; margin:3px 0 1px; font-size:11.5px; font-weight:900; color:var(--coral-deep); background:var(--coral-soft); padding:1px 7px; border-radius:7px; letter-spacing:-.01em; line-height:1.5}
 .good .btns{display:flex; flex-direction:column; gap:5px; flex:none}
 .aff-btn{border:none; border-radius:10px; padding:7px 9px; font-size:10.5px; font-weight:800; white-space:nowrap; display:inline-block; text-decoration:none; text-align:center; cursor:pointer}
 .aff-btn.coupang{background:var(--coral); color:#fff}
@@ -673,7 +675,7 @@ img{display:block}
     <div class="market-head">
       <div class="eyebrow">MARKETPLACE · 준비물 & 숙소</div>
       <h1>다낭 준비물 &amp; 숙소</h1>
-      <p>우기 대비 꿀템부터 투어·스파·픽업, 동네별 숙소 최저가까지 한 번에.</p>
+      <p>우기 대비 꿀템부터 다낭·호이안 인기 패키지, 동네별 숙소 최저가까지 한 번에.</p>
     </div>
 
     <section class="aff-block kit-block" id="sec-kit-market">
@@ -706,10 +708,10 @@ img{display:block}
     <section class="aff-block" id="sec-tours">
       <div class="aff-head">
         <span class="aff-src src-naver">네이버 여행 커넥트</span>
-        <h2>🎟️ 다낭 투어·스파·픽업 예약</h2><p>바나힐 · 호이안 투어 · 스파 · 공항 픽업</p>
+        <h2>✈️ 다낭·호이안 인기 패키지 4종</h2><p>노랑풍선 · 모두투어 · 참좋은여행 | 3박5일 · 38만~82만원대</p>
       </div>
       <div class="goods-list" id="tourList"></div>
-      <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="disclosure-line travel">이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.</p>
     </section>
 
     <section class="aff-block" id="sec-stay">
@@ -723,6 +725,7 @@ img{display:block}
 
     <div class="disclosure-box">
       이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
+      이 포스팅은 네이버 여행 커넥트 활동의 일환으로, 예약 발생 시 수수료를 제공받습니다.<br>
       상품 가격·재고·예약 조건은 링크를 연 시점의 판매처 기준입니다.
     </div>
     <footer class="site-foot">
@@ -812,12 +815,12 @@ const AFFILIATE_LINKS = {
     medicine:    ""
   },
 
-  // ── 4) 네이버 여행 커넥트 (투어·스파·픽업 예약) ────────────────────
+  // ── 4) 네이버 여행 커넥트 (다낭·호이안 5성 패키지 4종) ─────────────
   naverTravel: {
-    banaHills:    "",  // 바나힐 + 케이블카
-    hoianTour:    "",  // 호이안 야시장·바구니배
-    spa:          "",  // 다낭 스파·마사지
-    airportPickup:""   // 공항 픽업·기사 차량
+    moduTour: "https://naver.me/GuCqd9Aj",  // 모두투어 · 다낭/바나힐/호이안 3박5일 (4성→5성 무료UP) · 387,030원~
+    yellowTW: "https://naver.me/xQJ08mw3",  // 노랑풍선 · 다낭/호이안 5일 5성 NO옵션NO팁 (TW011, 티웨이) · 640,103원~
+    chamGood: "https://naver.me/FbVDzG4g",  // 참좋은여행 · 노옵션 다낭/호이안 5성 5일 · 629,530원~
+    yellowKE: "https://naver.me/IMZ8nlpA"   // 노랑풍선 · 다낭/호이안 5일 5성 NO옵션NO팁 (KE459, 대한항공) · 826,405원~
   }
 };
 
@@ -1318,12 +1321,12 @@ const GOODS = [
   {key:'medicine',     icon:'💊', title:'상비약·모기퇴치',          desc:'장염·감기약, 모기 스프레이'}
 ];
 
-/* 투어·스파·픽업 (네이버 여행 커넥트) */
+/* 다낭·호이안 5성 패키지 4종 (네이버 여행 커넥트) */
 const TOURS = [
-  {key:'banaHills',    icon:'🚡', title:'바나힐 + 케이블카 투어',   desc:'황금손 다리·케이블카 포함 반일/1일'},
-  {key:'hoianTour',    icon:'🏮', title:'호이안 야시장·바구니배',   desc:'호이안 구시가·바구니배 체험'},
-  {key:'spa',          icon:'💆', title:'다낭 스파·마사지 예약',     desc:'안트엉·미케비치 스파 사전 예약'},
-  {key:'airportPickup',icon:'🚗', title:'공항 픽업·기사 차량',      desc:'다낭공항 ↔ 미케비치·호이안'}
+  {key:'moduTour', icon:'🚡', title:'모두투어 · 다낭/바나힐/호이안 3박5일', price:'387,030원~',  desc:'4성→5성 호텔 무료 UP · 출발확정 핫딜'},
+  {key:'yellowTW', icon:'🌊', title:'노랑풍선 · 다낭/호이안 5성 5일 (TW011)', price:'640,103원~', desc:'티웨이항공 · NO옵션·NO팁 · 차밍쇼·야경투어·씨푸드 포함 · 쇼핑 2회'},
+  {key:'chamGood', icon:'💆', title:'참좋은여행 · 노옵션 다낭/호이안 5성 5일', price:'629,530원~', desc:'야경·전신마사지·식사 UP · 5성 호텔 31만원 상당 혜택'},
+  {key:'yellowKE', icon:'🛫', title:'노랑풍선 · 다낭/호이안 5성 5일 (KE459)', price:'826,405원~', desc:'대한항공 · NO옵션·NO팁 · 차밍쇼·야경투어·씨푸드 포함 · 쇼핑 2회'}
 ];
 
 /* =====================================================================
@@ -1993,8 +1996,8 @@ function renderMarket(){
   document.getElementById('tourList').innerHTML = TOURS.map(t => `
     <div class="good">
       <div class="ico">${t.icon}</div>
-      <div class="txt"><b>${esc(t.title)}</b><small>${esc(t.desc)}</small></div>
-      <div class="btns">${affBtn('naverTravel', t.key, '네이버에서 보기', 'naver')}</div>
+      <div class="txt"><b>${esc(t.title)}</b><span class="tour-price">${esc(t.price)}</span><small>${esc(t.desc)}</small></div>
+      <div class="btns">${affBtn('naverTravel', t.key, '패키지 보기', 'naver')}</div>
     </div>`).join('');
 
   // 숙소 (아고다 · 동네별)
