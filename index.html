@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>DanangPick · 다낭픽 — 다낭에서, 한 번에</title>
-<meta name="description" content="다낭 로컬 스팟 & 비 오는 날 체크. 미케비치·한시장·안트엉·선짜·호이안 스팟 15곳의 영업시간·브레이크타임·가능 언어를 한눈에 보고, Zalo/메신저로 한 줄 문의까지.">
+<meta name="description" content="다낭 로컬 스팟 & 비 오는 날 체크. 미케비치·한시장·안트엉·선짜·호이안 스팟 35곳의 영업시간·브레이크타임·가능 언어를 한눈에 보고, 🗓️ 1분 일정표와 Zalo/메신저로 한 줄 문의까지.">
 <meta name="theme-color" content="#FAF4EA">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231F4D3A'/%3E%3Cpath d='M32 52s15-12.3 15-24a15 15 0 1 0-30 0c0 11.7 15 24 15 24z' fill='none' stroke='%23FAF4EA' stroke-width='5' stroke-linejoin='round'/%3E%3Ccircle cx='32' cy='28' r='5' fill='%23E9744A'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
@@ -320,11 +320,11 @@ img{display:block}
 .tabbar{
   position:fixed; bottom:0; left:50%; transform:translateX(-50%); width:100%; max-width:var(--app-w); z-index:70;
   height:calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); padding-bottom:env(safe-area-inset-bottom, 0px);
-  display:grid; grid-template-columns:repeat(4, 1fr); align-items:center;
+  display:grid; grid-template-columns:repeat(5, 1fr); align-items:center;
   background:rgba(255,253,249,.96); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
   border-top:1px solid var(--line); box-shadow:0 -6px 24px rgba(60,45,20,.06);
 }
-.tab{border:none; background:none; display:flex; flex-direction:column; align-items:center; gap:3px; color:#8A948C; font-size:10.5px; font-weight:700; letter-spacing:-.01em; padding:6px 0}
+.tab{border:none; background:none; display:flex; flex-direction:column; align-items:center; gap:3px; color:#8A948C; font-size:10px; font-weight:700; letter-spacing:-.03em; padding:6px 0; white-space:nowrap}
 .tab svg{width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round}
 .tab.active{color:var(--green)}
 .tab.active svg{stroke:var(--green)}
@@ -437,6 +437,72 @@ img{display:block}
 }
 #toast.show{opacity:1; transform:translate(-50%, 0)}
 
+/* ---------- 1분 일정표 ---------- */
+.plan-head{padding:18px 16px 4px}
+.plan-head h1{font-size:27px; font-weight:900; letter-spacing:-.03em; margin:6px 0 6px; line-height:1.2}
+.plan-head p{margin:0; font-size:12.5px; color:var(--ink2); line-height:1.6}
+.plan-head p b{color:var(--green); font-weight:800}
+.plan-list{display:grid; gap:16px; padding:14px 16px 0}
+.plan-card{background:#fff; border:1px solid var(--line2); border-radius:22px; box-shadow:var(--shadow-sm); overflow:hidden}
+.plan-top{padding:15px 15px 12px; background:linear-gradient(135deg,#FFF7EE,#FBE7D6); border-bottom:1px solid var(--line2)}
+.plan-card.p-rainy .plan-top{background:linear-gradient(135deg,#EAF3F8,#D5E6F1)}
+.plan-card.p-anthuong .plan-top{background:linear-gradient(135deg,#F1F8F2,#DDEDE2)}
+.plan-title{margin:0; font-size:17.5px; font-weight:900; letter-spacing:-.03em; line-height:1.3; display:flex; align-items:center; gap:7px}
+.plan-emoji{font-size:21px; line-height:1}
+.plan-sub{margin:4px 0 9px; font-size:11.5px; color:var(--ink2); font-weight:600; line-height:1.5}
+.plan-meta{display:flex; align-items:center; gap:6px; flex-wrap:wrap}
+.plan-chip{font-size:10.5px; font-weight:800; color:var(--green); background:#fff; border:1px solid var(--line2); padding:4px 8px; border-radius:999px; white-space:nowrap}
+.plan-mapall{margin-left:auto; border:none; background:var(--green); color:#fff; font-size:10.5px; font-weight:800; padding:6px 10px; border-radius:999px; white-space:nowrap}
+.plan-steps{list-style:none; margin:0; padding:8px 12px 14px}
+.plan-day{display:flex; align-items:center; gap:8px; font-size:11px; font-weight:900; color:var(--coral-deep); letter-spacing:.03em; padding:10px 4px 6px}
+.plan-day::after{content:""; flex:1; height:1px; background:var(--line2)}
+.plan-step{display:flex; gap:9px; align-items:stretch; padding:4px 0}
+.plan-time{flex:none; width:42px; text-align:right; font-size:12px; font-weight:800; color:var(--green); padding-top:16px; letter-spacing:0}
+.plan-rail{flex:none; width:14px; position:relative}
+.plan-rail::before{content:""; position:absolute; left:6px; top:0; bottom:0; width:2px; background:var(--line)}
+.plan-step.first .plan-rail::before{top:25px}
+.plan-step.last .plan-rail::before{bottom:calc(100% - 25px)}
+.plan-dot{position:absolute; left:1px; top:19px; width:12px; height:12px; border-radius:50%; background:var(--coral); border:2px solid #fff; box-shadow:0 0 0 2px var(--coral-soft); z-index:1}
+.plan-step-card{flex:1; min-width:0; display:flex; align-items:center; gap:10px; padding:7px 8px 7px 7px; border:1px solid var(--line2); background:#FBF7EF; border-radius:15px; cursor:pointer; text-align:left; transition:transform .12s ease}
+.plan-step-card:active{transform:scale(.985)}
+.plan-thumb{width:56px; height:56px; flex:none; border-radius:11px; overflow:hidden; background:var(--cream); display:block}
+.plan-thumb img{width:100%; height:100%; object-fit:cover}
+.plan-step-txt{flex:1; min-width:0; display:block}
+.plan-step-txt b{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.32; word-break:keep-all}
+.plan-step-txt small{display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:11px; color:var(--muted); font-weight:600; line-height:1.4; margin-top:2px; word-break:keep-all}
+.plan-mapbtn{flex:none; width:34px; height:34px; border-radius:11px; border:1px solid var(--line); background:#fff; font-size:15px; display:flex; align-items:center; justify-content:center; padding:0}
+.plan-teaser{display:grid; gap:9px}
+.plan-tease{display:flex; align-items:center; gap:11px; padding:12px 13px; border-radius:16px; border:1px solid var(--line2); background:#fff; text-align:left; box-shadow:var(--shadow-sm); width:100%}
+.plan-tease .tl-emoji{width:40px; height:40px; flex:none; border-radius:13px; background:var(--coral-soft); display:flex; align-items:center; justify-content:center; font-size:19px}
+.plan-tease .tl-txt{flex:1; min-width:0}
+.plan-tease b{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em}
+.plan-tease small{display:block; font-size:11px; color:var(--muted); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.plan-tease .arrow{color:var(--muted); font-size:16px}
+
+/* ---------- Gumroad 여행 준비 키트 ---------- */
+.kit-banner{display:flex; align-items:center; gap:12px; padding:14px; border-radius:20px; text-decoration:none; color:#fff; background:linear-gradient(135deg,#3B2A6B 0%,#5B3DA8 55%,#7A52C7 100%); box-shadow:0 10px 24px rgba(59,42,107,.24); position:relative; overflow:hidden}
+.kit-banner::after{content:""; position:absolute; right:-28px; top:-34px; width:130px; height:130px; border-radius:50%; background:rgba(255,255,255,.09)}
+.kit-banner .kit-ico{width:46px; height:46px; flex:none; border-radius:15px; background:rgba(255,255,255,.16); display:flex; align-items:center; justify-content:center; font-size:23px}
+.kit-banner .kit-txt{flex:1; min-width:0; position:relative; z-index:1}
+.kit-banner .kit-tag{display:inline-block; font-size:10px; font-weight:800; letter-spacing:.03em; background:var(--coral); padding:3px 8px; border-radius:999px; margin-bottom:5px}
+.kit-banner b{display:block; font-size:14px; font-weight:900; letter-spacing:-.02em; line-height:1.3; word-break:keep-all}
+.kit-banner small{display:block; font-size:11px; opacity:.86; margin-top:3px; line-height:1.45; word-break:keep-all}
+.kit-banner .kit-go{flex:none; position:relative; z-index:1; font-size:11.5px; font-weight:800; background:#fff; color:#4A3193; padding:8px 10px; border-radius:11px; white-space:nowrap}
+.aff-src.src-kit{background:#EDE7FA; color:#4A3193}
+.kit-banner.compact{padding:13px 12px; gap:10px}
+.kit-banner.compact .kit-ico{width:40px; height:40px; font-size:20px; border-radius:13px}
+.kit-banner.compact b{font-size:13.5px}
+.kit-banner.compact .kit-go{padding:7px 9px; font-size:11px}
+.kit-block{background:linear-gradient(180deg,#FBF8FF,#fff)}
+.local-pending{color:var(--muted); font-weight:600}
+
+@media (max-width: 359px){
+  .brand-sub{max-width:118px}
+  .top-pill{padding:6px 8px; font-size:11px}
+  .tab{font-size:9.5px}
+  .plan-time{width:38px; font-size:11.5px}
+  .plan-step-txt b{font-size:12.5px}
+}
 @media (min-width: 481px){
   .overlay{align-items:center}
   .sheet{border-radius:26px; max-height:88dvh; margin:0 16px}
@@ -509,6 +575,28 @@ img{display:block}
       </div>
     </section>
 
+    <section class="section" id="sec-plan">
+      <div class="sec-head">
+        <div><h2>🗓️ 1분 일정표</h2><p>고민 없이 따라가는 코스 3가지 · 시간표를 누르면 상세 카드가 열려요</p></div>
+        <button class="sec-more" onclick="switchTab('plan')">전체 보기 →</button>
+      </div>
+      <div class="plan-teaser" id="planTeaser"></div>
+    </section>
+
+    <section class="section" id="sec-kit">
+      <div class="sec-head"><div><h2>🧳 여행 준비 체크리스트</h2><p>짐 싸기부터 우기 대비·환전·eSIM까지, PDF+엑셀로 한 번에</p></div></div>
+      <a class="kit-banner" href="https://parkuscribe.gumroad.com/l/sea-travel-prep-kit-2027" target="_blank" rel="noopener noreferrer" aria-label="다낭·동남아 여행 준비 PDF+엑셀 체크리스트 키트 보기 (새 창)">
+        <span class="kit-ico" aria-hidden="true">📒</span>
+        <span class="kit-txt">
+          <span class="kit-tag">PDF+엑셀 · $4+</span>
+          <b>다낭·동남아 여행 준비 PDF+엑셀 체크리스트 키트</b>
+          <small>짐 싸기·우천 대비·환전·eSIM까지 한 장으로 정리한 체크리스트</small>
+        </span>
+        <span class="kit-go">키트 보기 →</span>
+      </a>
+      <p class="disclosure-line" style="margin-top:8px">다낭픽이 만든 디지털 체크리스트 키트예요. 누르면 Gumroad 새 창으로 이동합니다.</p>
+    </section>
+
     <section class="section">
       <div class="agoda-banner">
         <span class="tag">AGODA · 제휴</span>
@@ -564,6 +652,22 @@ img{display:block}
     <div class="map-card" id="mapCard" hidden></div>
   </section>
 
+  <!-- ================= 1-MINUTE ITINERARY ================= -->
+  <section class="view" id="view-plan" aria-label="1분 일정표">
+    <div class="plan-head">
+      <div class="eyebrow">1-MINUTE ITINERARY</div>
+      <h1>🗓️ 1분 일정표</h1>
+      <p>시간표의 스팟을 누르면 <b>상세 카드</b>가 바로 열리고, <b>📍</b> 버튼을 누르면 <b>지도</b>에서 위치를 찾아줘요. 영업시간은 2026-12-20 기준이니 방문 전 한 번 더 확인하세요.</p>
+    </div>
+    <div class="plan-list" id="planList"></div>
+    <div class="disclosure-box">
+      일정표 속 영업시간·휴무는 공개 정보 기준으로 정리했습니다. 방문 전 구글맵·Zalo로 다시 확인해 주세요.
+    </div>
+    <footer class="site-foot">
+      <b>DanangPick · 다낭픽</b><br>다낭에서, 한 번에 — 현지 로컬 스팟 + 1분 일정표<br>© 2026 DanangPick
+    </footer>
+  </section>
+
   <!-- ================= MARKET ================= -->
   <section class="view" id="view-market" aria-label="준비물·숙소">
     <div class="market-head">
@@ -571,6 +675,24 @@ img{display:block}
       <h1>다낭 준비물 &amp; 숙소</h1>
       <p>우기 대비 꿀템부터 투어·스파·픽업, 동네별 숙소 최저가까지 한 번에.</p>
     </div>
+
+    <section class="aff-block kit-block" id="sec-kit-market">
+      <div class="aff-head">
+        <span class="aff-src src-kit">GUMROAD · 디지털 키트</span>
+        <h2>📒 다낭·동남아 여행 준비 체크리스트 키트</h2>
+        <p>출발 전 준비물을 한 장으로 점검하는 PDF + 엑셀 체크리스트 ($4+)</p>
+      </div>
+      <a class="kit-banner compact" href="https://parkuscribe.gumroad.com/l/sea-travel-prep-kit-2027" target="_blank" rel="noopener noreferrer" aria-label="다낭·동남아 여행 준비 PDF+엑셀 체크리스트 키트 보기 (새 창)">
+        <span class="kit-ico" aria-hidden="true">📒</span>
+        <span class="kit-txt">
+          <span class="kit-tag">PDF+엑셀 · $4+</span>
+          <b>다낭·동남아 여행 준비 PDF+엑셀 체크리스트 키트</b>
+          <small>짐 싸기·우천 대비·환전·eSIM·상비약까지 항목별로 체크</small>
+        </span>
+        <span class="kit-go">보기 →</span>
+      </a>
+      <p class="disclosure-line" style="margin-top:9px">다낭픽이 만든 디지털 상품이에요. 누르면 Gumroad 새 창으로 이동합니다.</p>
+    </section>
 
     <section class="aff-block" id="sec-goods">
       <div class="aff-head">
@@ -617,6 +739,10 @@ img{display:block}
     <button class="tab" data-tab="spots" onclick="switchTab('spots')" role="tab">
       <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="3.5" width="7.2" height="7.2" rx="1.6"/><rect x="3.5" y="13.3" width="7.2" height="7.2" rx="1.6"/><rect x="13.3" y="13.3" width="7.2" height="7.2" rx="1.6"/></svg>
       <span class="tab-label">스팟</span><span class="tab-dot"></span>
+    </button>
+    <button class="tab" data-tab="plan" onclick="switchTab('plan')" role="tab">
+      <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2.4"/><path d="M3.5 9.5h17"/><path d="M8 3v4"/><path d="M16 3v4"/><path d="M8.2 13.5h2.2"/><path d="M13.6 13.5h2.2"/><path d="M8.2 17h2.2"/><path d="M13.6 17h2.2"/></svg>
+      <span class="tab-label">일정표</span><span class="tab-dot"></span>
     </button>
     <button class="tab" data-tab="map" onclick="switchTab('map')" role="tab">
       <svg viewBox="0 0 24 24"><path d="M12 21.5s7-5.6 7-11.2a7 7 0 1 0-14 0c0 5.6 7 11.2 7 11.2z"/><circle cx="12" cy="10.2" r="2.4"/></svg>
@@ -696,8 +822,9 @@ const AFFILIATE_LINKS = {
 };
 
 /* =====================================================================
-   [2] 데이터 — 지역 / 카테고리 / 스팟 15곳
-   좌표는 2026-12-20 공개 정보 기준(대략). 정밀 조정은 lat/lng만 바꾸면 됩니다.
+   [2] 데이터 — 지역 / 카테고리 / 스팟 35곳
+   좌표·주소·영업시간은 2026-12-20 Google Maps(maps) 기준으로 확인. 정밀 조정은 lat/lng만 바꾸면 됩니다.
+   localTip은 현지 확인 내용을 얹는 자리(비어 있으면 '현지 체크 대기'로 표시), checkedBy는 현지 확인 담당.
    zalo / messenger / kakao 값은 '문의 링크 슬롯'입니다(비어 있으면 슬롯 표시).
    ===================================================================== */
 const REGIONS = [
@@ -731,7 +858,7 @@ const SPOTS = [
     langs:['베트남어','영어','한국어 메뉴'], price:'1인 15만~30만동대',
     phone:'+84 236 368 9005', chat:'Zalo', zalo:'', messenger:'', kakao:'',
     photo:'assets/photo_rolls_noodles.jpg', photoNote:'직접 찍은 다낭 실사',
-    editor:true, verifiedAt:'2026-12-20'
+    editor:true, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'tms-hotel', name:'TMS Hotel Da Nang Beach', kr:'TMS 호텔 다낭 비치', region:'mykhe', category:'Stay',
@@ -742,7 +869,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 시설 · 루프탑 수영장은 우천 시 제한될 수 있음',
     langs:['베트남어','영어'], price:'객실 요금은 아고다에서 확인',
     phone:'+84 236 375 5999', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_tms_hotel.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_tms_hotel.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'my-khe-beach', name:'Mỹ Khê Beach', kr:'미케비치 해변', region:'mykhe', category:'Attraction',
@@ -753,7 +880,7 @@ const SPOTS = [
     rainy:'no', rainyNote:'야외 해변 · 비 오는 날엔 실내 스팟 추천',
     langs:['베트남어','영어 안내판'], price:'무료',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_my_khe_beach.jpg', photoNote:'직접 찍은 다낭 실사', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_my_khe_beach.jpg', photoNote:'직접 찍은 다낭 실사', editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'banh-xeo-ba-duong', name:'Bánh xèo Bà Dưỡng', kr:'반쎄오 바즈엉', region:'hancity', category:'Restaurant',
@@ -764,7 +891,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'지붕 있는 좌석 · 비 오는 날 손님이 더 많아짐',
     langs:['베트남어','영어'], price:'1인 6만~12만동대',
     phone:'+84 236 387 3168', chat:'Zalo', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_banh_xeo.jpg', photoNote:'대표 이미지 · Google Maps', editor:true, verifiedAt:'2026-12-20'
+    photo:'assets/photo_banh_xeo.jpg', photoNote:'대표 이미지 · Google Maps', editor:true, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'cho-han', name:'Chợ Hàn', kr:'한시장', region:'hancity', category:'Shopping',
@@ -776,7 +903,7 @@ const SPOTS = [
     langs:['베트남어','영어','한국어 일부 상인'], price:'기념품 3만~20만동대',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
     photo:'assets/photo_cho_han.jpg', photoNote:'대표 이미지 · Google Maps',
-    editor:false, verifiedAt:'2026-12-20'
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'cong-bach-dang', name:'Cộng Cà Phê Bạch Đằng', kr:'꽁 카페 박당', region:'hancity', category:'Cafe',
@@ -787,7 +914,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 2층 좌석 · 강변 창가',
     langs:['베트남어','영어 메뉴'], price:'4만~6만동대',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_cong_bach_dang.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_cong_bach_dang.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'cau-rong', name:'Cầu Rồng', kr:'용다리', region:'hancity', category:'Attraction',
@@ -798,7 +925,7 @@ const SPOTS = [
     rainy:'partial', rainyNote:'야외 다리 · 비 오면 우비 필요, 강풍 시 퍼포먼스 취소 가능',
     langs:['베트남어','영어 안내판'], price:'무료',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_cau_rong.jpg', photoNote:'직접 찍은 다낭 실사', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_cau_rong.jpg', photoNote:'직접 찍은 다낭 실사', editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'bikini-bottom', name:'Bikini Bottom Express', kr:'비키니 보텀 익스프레스', region:'anthuong', category:'Restaurant',
@@ -810,7 +937,7 @@ const SPOTS = [
     langs:['베트남어','영어 메뉴'], price:'1인 15만~25만동대',
     phone:'', chat:'메신저', zalo:'', messenger:'', kakao:'',
     photo:'assets/photo_bikini_bottom.jpg', photoNote:'대표 이미지 · Google Maps',
-    editor:false, verifiedAt:'2026-12-20'
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'l-spa', name:'L Spa Da Nang', kr:'L 스파 다낭', region:'anthuong', category:'Wellness',
@@ -821,7 +948,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 스파 · 비 오는 날 OK',
     langs:['베트남어','영어','한국어(카카오톡 상담)'], price:'시술별 상이 · 카카오톡 문의',
     phone:'+84 905 017 047', chat:'Zalo', zalo:'', messenger:'', kakao:'lspadanang',
-    photo:'assets/photo_l_spa.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_l_spa.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'cong-an-thuong', name:'Cộng Cà Phê An Thượng', kr:'꽁 카페 안트엉', region:'anthuong', category:'Cafe',
@@ -832,7 +959,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 좌석 · 비 오는 날 OK',
     langs:['베트남어','영어 메뉴'], price:'4만~6만동대',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_cong_an_thuong.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_cong_an_thuong.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'hai-san-be-man', name:'Hải sản Bé Mặn', kr:'해산물 베멘', region:'sontra', category:'Restaurant',
@@ -843,7 +970,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'2층 실내 홀 · 비 오는 날 OK',
     langs:['베트남어','영어 메뉴'], price:'1인 20만~35만동대 (시가)',
     phone:'+84 905 207 848', chat:'Zalo', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_hai_san_be_man.jpg', photoNote:'대표 이미지 · Google Maps', editor:true, verifiedAt:'2026-12-20'
+    photo:'assets/photo_hai_san_be_man.jpg', photoNote:'대표 이미지 · Google Maps', editor:true, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'linh-ung', name:'Chùa Linh Ứng', kr:'린응사 (관세음보살상)', region:'sontra', category:'Attraction',
@@ -854,7 +981,7 @@ const SPOTS = [
     rainy:'partial', rainyNote:'전각·회랑은 비 피하기 가능, 해변 전망대는 야외',
     langs:['베트남어','영어 안내판'], price:'무료 (주차비 자율)',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_linh_ung.jpg', photoNote:'직접 찍은 다낭 실사', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_linh_ung.jpg', photoNote:'직접 찍은 다낭 실사', editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'banh-mi-phuong', name:'Bánh Mì Phượng', kr:'반미 프엉', region:'hoian', category:'Restaurant',
@@ -865,7 +992,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 2층 좌석 · 비 오는 날 OK',
     langs:['베트남어','영어 메뉴'], price:'2.5만~4.5만동',
     phone:'+84 905 743 773', chat:'Zalo', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_banh_mi_phuong.jpg', photoNote:'대표 이미지 · Google Maps', editor:true, verifiedAt:'2026-12-20'
+    photo:'assets/photo_banh_mi_phuong.jpg', photoNote:'대표 이미지 · Google Maps', editor:true, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'reaching-out', name:'Reaching Out Tea House', kr:'리칭아웃 티하우스', region:'hoian', category:'Cafe',
@@ -876,7 +1003,7 @@ const SPOTS = [
     rainy:'ok', rainyNote:'실내 티룸 · 비 오는 날 OK',
     langs:['베트남어','영어 (수화·필기 주문)'], price:'메뉴판 확인',
     phone:'+84 235 391 0168', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_reaching_out.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_reaching_out.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
   },
   {
     id:'chua-cau', name:'Chùa Cầu', kr:'일본 다리 (쭈어꺼우)', region:'hoian', category:'Attraction',
@@ -887,7 +1014,297 @@ const SPOTS = [
     rainy:'partial', rainyNote:'다리 위는 지붕 있음 · 비 오면 강변 범람 주의',
     langs:['베트남어','영어 안내판'], price:'20,000동 / 1인',
     phone:'', chat:'', zalo:'', messenger:'', kakao:'',
-    photo:'assets/photo_chua_cau.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20'
+    photo:'assets/photo_chua_cau.jpg', photoNote:'대표 이미지 · Google Maps', editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'xliii-coffee', name:'XLIII Specialty Coffee', kr:'43 팩토리 커피 로스터', region:'mykhe', category:'Cafe',
+    badge:'NEW', likes:26, lat:16.0480872, lng:108.2460233,
+    address:'Lô 419, 422 Ngô Thì Sĩ, Ngũ Hành Sơn, Đà Nẵng',
+    desc:'다낭에서 이름난 스페셜티 커피 로스터리. 통유리와 붉은 벽돌로 지은 건물에 연못이 있고, 직접 볶은 원두로 핸드드립·에스프레소·라테를 낸다. 실내 좌석이 넓어 비 오는 날 쉬어 가기 좋다.',
+    hours:'매일 06:30–22:30', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 좌석 · 연못 뷰 · 비 오는 날 OK',
+    langs:['베트남어','영어 메뉴'], price:'커피 4만~7만동대',
+    phone:'+84 799 343 943', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_xliii_coffee.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:true, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'haian-hotel', name:'HAIAN Beach Hotel & Spa', kr:'하이안 비치 호텔 & 스파', region:'mykhe', category:'Stay',
+    badge:'NEW', likes:21, lat:16.0530442, lng:108.2475282,
+    address:'278 Võ Nguyên Giáp, Ngũ Hành Sơn, Đà Nẵng',
+    desc:'미케비치 바로 앞 오션뷰 호텔. 바다를 내려다보는 루프탑 인피니티 풀과 스파·피트니스·레스토랑을 갖춰 비 오는 날에도 호텔 안에서 보낼 거리가 많다. 숙소 요금은 아래 아고다 링크에서 비교.',
+    hours:'24시간 프런트', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 시설 · 루프탑 수영장은 우천 시 제한될 수 있음',
+    langs:['베트남어','영어'], price:'객실 요금은 아고다에서 확인',
+    phone:'+84 236 2228 666', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_haian_hotel.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'bep-cuon', name:'Bếp Cuốn Đà Nẵng', kr:'벱꾸온', region:'mykhe', category:'Restaurant',
+    badge:'NEW', likes:34, lat:16.0579628, lng:108.2451505,
+    address:'31-33 Trần Bạch Đằng, An Hải, Đà Nẵng',
+    desc:'베트남 가정식과 중부 지방 요리를 한 상 가득 내는 인기 식당. 미케비치 뒤편에 있어 해변에서 걸어갈 수 있고, 실내에 등불이 걸린 넓은 홀로 비 오는 날에도 편하다. 점심·저녁 피크엔 대기가 생기니 조금 일찍 가는 편이 좋다.',
+    hours:'매일 10:30–21:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 홀 좌석 · 비 오는 날 OK',
+    langs:['베트남어','영어 메뉴'], price:'1인 15만~25만동대',
+    phone:'+84 702 689 989', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_bep_cuon.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:true, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'oani-spa', name:'Oani Spa Da Nang - My Khe', kr:'오아니 스파', region:'mykhe', category:'Wellness',
+    badge:'NEW', likes:17, lat:16.0548417, lng:108.2454507,
+    address:'46 Phan Liêm, Ngũ Hành Sơn, Đà Nẵng',
+    desc:'미케비치 남쪽 골목 안의 차분한 스파. 허브 마사지와 풋 케어를 개별 룸에서 받을 수 있다. 밤 11시까지 열어 비 오는 날 저녁 일정의 마무리로 넣기 좋다.',
+    hours:'매일 09:00–23:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 스파 · 비 오는 날 OK',
+    langs:['베트남어','영어'], price:'시술별 상이 · 전화 예약',
+    phone:'+84 899 888 600', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_oani_spa.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'nguon-spa', name:'Nguon Spa Da Nang – Nguồn Hoàng Kế Viêm', kr:'응우온 스파', region:'anthuong', category:'Wellness',
+    badge:'NEW', likes:31, lat:16.0489688, lng:108.2440955,
+    address:'81 Hoàng Kế Viêm, Ngũ Hành Sơn, Đà Nẵng',
+    desc:'리뷰 9천 건이 넘는 안트엉의 스파. 넓은 매장에서 허브 마사지·풋 마사지·스킨 케어를 받을 수 있고, 자정까지 운영해 저녁 일정 뒤에 들르기 좋다.',
+    hours:'매일 09:00–24:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 스파 · 비 오는 날 OK',
+    langs:['베트남어','영어'], price:'시술별 상이 · 전화 문의',
+    phone:'+84 866 023 799', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_nguon_spa.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'hideout-cafe', name:'The Hideout cafe', kr:'더 하이드아웃 카페', region:'anthuong', category:'Cafe',
+    badge:'NEW', likes:14, lat:16.0534047, lng:108.2404308,
+    address:'72/24 Nguyễn Văn Thoại, Ngũ Hành Sơn, Đà Nẵng',
+    desc:'골목 안에 숨은 브런치 카페. 에그 베네딕트·샌드위치·샐러드 볼 같은 브런치와 커피를 낸다. 미케비치에서 도보 10분 거리이고, 조용한 실내라 비 오는 날 아침 브런치로 좋다.',
+    hours:'매일 07:30–22:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 좌석 · 비 오는 날 OK',
+    langs:['베트남어','영어 메뉴'], price:'커피 4만~6만동대 · 브런치 10만~15만동대',
+    phone:'+84 338 303 328', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_hideout_cafe.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'com-nha-linh', name:'Cơm Nhà Linh', kr:'껌냐린', region:'anthuong', category:'Restaurant',
+    badge:'NEW', likes:19, lat:16.0553555, lng:108.2448737,
+    address:'33, 35 An Thượng 26, Ngũ Hành Sơn, Đà Nẵng',
+    desc:'안트엉 골목의 베트남 가정식 집. 생선 튀김·계란찜·볶음 채소처럼 밥에 곁들이는 요리가 여러 접시에 나와 푸짐하고, 가격이 부담스럽지 않아 점심으로 좋다.',
+    hours:'매일 10:00–22:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 2층 좌석 · 비 오는 날 OK',
+    langs:['베트남어','영어 메뉴'], price:'1인 6만~10만동대',
+    phone:'+84 962 068 987', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_com_nha_linh.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'danang-souvenir', name:'Danang Souvenir & Stationery', kr:'다낭 소브니어 & 문구', region:'anthuong', category:'Shopping',
+    badge:'NEW', likes:11, lat:16.0497362, lng:108.2451514,
+    address:'D41 An Thượng 34, Ngũ Hành Sơn, Đà Nẵng',
+    desc:'자석·엽서·열쇠고리·문구 같은 작은 기념품을 모은 가게. 안트엉 외곽 골목(안트엉 34)에 있어 조용히 둘러보기 좋고, 선물용 소품이 많다.',
+    hours:'매일 09:00–22:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 매장 · 비 오는 날 OK',
+    langs:['베트남어','영어 메뉴'], price:'소품 2만~15만동대',
+    phone:'+84 933 380 845', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_danang_souvenir.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'pizza4ps', name:"Pizza 4P's Indochina Đà Nẵng", kr:"피자 4P's 인도차이나", region:'hancity', category:'Restaurant',
+    badge:'NEW', likes:29, lat:16.0700193, lng:108.2249075,
+    address:'74 Bạch Đằng, Hải Châu, Đà Nẵng (인도차이나 리버사이드 타워 2층)',
+    desc:'호찌민에서 시작한 인기 수제 피자 레스토랑. 자체 제조 치즈를 얹은 피자와 파스타가 대표 메뉴고, 한강을 바라보는 2층 창가 자리가 좋다. 주말엔 10시부터 열며, 저녁 피크엔 대기가 길다.',
+    hours:'월~금 11:00–22:00 · 토·일 10:00–22:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 2층 매장 · 한강 뷰 · 비 오는 날 OK',
+    langs:['베트남어','영어 메뉴'], price:'1인 25만~40만동대',
+    phone:'+84 1900 6043', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_pizza_4ps.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:true, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'cham-museum', name:'Bảo tàng Điêu khắc Chăm Đà Nẵng', kr:'참 조각 박물관', region:'hancity', category:'Attraction',
+    badge:'NEW', likes:23, lat:16.0603007, lng:108.2232677,
+    address:'02 Đ. 2 Tháng 9, Hải Châu, Đà Nẵng',
+    desc:'참파 왕국의 석조 유물을 모은 박물관. 한강변 2·9 광장 옆에 있어 한시장·용다리와 함께 묶기 좋고, 전시장이 모두 실내라 비 오는 날 코스의 단골이다.',
+    hours:'매일 07:00–17:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 전시관 · 비 오는 날 OK',
+    langs:['베트남어','영어 안내판'], price:'유료 입장 (현장 안내 확인)',
+    phone:'+84 236 3572 935', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_cham_museum.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'con-market', name:'Chợ Cồn', kr:'꼰 시장', region:'hancity', category:'Shopping',
+    badge:'NEW', likes:18, lat:16.0677927, lng:108.2144834,
+    address:'90 Hùng Vương, Hải Châu, Đà Nẵng',
+    desc:'다낭 최대 재래시장. 과일·건어물·견과류부터 먹거리 골목까지 있어 현지인 장보기 풍경을 볼 수 있고, 한시장보다 관광객이 적어 가격이 무난한 편이다. 지붕이 있어 비가 와도 둘러볼 수 있다.',
+    hours:'매일 07:00–19:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'지붕 있는 시장 · 비 피하기 좋음',
+    langs:['베트남어','영어 일부 상인'], price:'기념품·견과류 3만~20만동대',
+    phone:'', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_con_market.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'nha-tho-con-ga', name:'Nhà thờ Con Gà (Da Nang Cathedral)', kr:'핑크성당 · 꼰가', region:'hancity', category:'Attraction',
+    badge:'NEW', likes:27, lat:16.0666672, lng:108.2231873,
+    address:'156 Trần Phú, Hải Châu, Đà Nẵng',
+    desc:'1923년에 지어진 다낭의 핑크빛 성당. 지붕 꼭대기의 닭 모양 풍향계 때문에 꼰가(닭 성당)로 불린다. 한시장에서 걸어 5분 거리이고, 안내 시간(08:00~11:30·13:30~16:30)에만 내부 관람이 가능하다.',
+    hours:'월~토 08:00–11:30, 13:30–16:30 (일요일 미사)', noBreak:false, closed:'일요일 휴무 (미사 시간 제외)',
+    rainy:'partial', rainyNote:'외관은 야외 · 비 오면 짧게 사진만 찍고 이동',
+    langs:['베트남어','영어 안내판'], price:'무료 (내부 관람은 안내 시간에)',
+    phone:'', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_cathedral.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'son-tra-peninsula', name:'Bán đảo Sơn Trà', kr:'선짜 반도', region:'sontra', category:'Attraction',
+    badge:'NEW', likes:25, lat:16.1159837, lng:108.273341,
+    address:'Bán đảo Sơn Trà, Sơn Trà, Đà Nẵng',
+    desc:'다낭 시내에서 차로 20분이면 닿는 산림 반도. 해안 도로를 따라 올라가면 미케비치와 시내가 한눈에 내려다보이는 전망대, 린응사, 바이벗 해변이 이어진다. 원숭이가 많아 창문을 열고 간식을 주면 안 된다.',
+    hours:'24시간 개방 (야간 운전 주의)', noBreak:true, closed:'연중무휴 (기상 특보 시 입산 통제 가능)',
+    rainy:'no', rainyNote:'야외 해안도로 · 비 오는 날엔 운전 주의',
+    langs:['베트남어','영어 안내판'], price:'무료',
+    phone:'', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_son_tra_peninsula.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'radisson-hotel', name:'Radisson Hotel Danang', kr:'래디슨 호텔 다낭', region:'sontra', category:'Stay',
+    badge:'NEW', likes:15, lat:16.0739298, lng:108.24474,
+    address:'170 Võ Nguyên Giáp, Sơn Trà, Đà Nẵng',
+    desc:'미케비치 북쪽 해변 바로 앞의 대형 호텔. 바다를 마주한 인피니티 풀과 헬스장·스파를 갖춰 비 오는 날 호텔에서 쉬기 좋고, 미케비치 중심가까지는 차로 5분 거리다. 숙소 요금은 아래 아고다 링크에서 비교.',
+    hours:'24시간 프런트', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 시설 · 인피니티 풀은 우천 시 제한될 수 있음',
+    langs:['베트남어','영어'], price:'객실 요금은 아고다에서 확인',
+    phone:'+84 236 3898 666', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_radisson_hotel.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'son-tra-retreat', name:'Son Tra Retreat - Garden Lounge & Eatery', kr:'선짜 리트리트', region:'sontra', category:'Restaurant',
+    badge:'NEW', likes:20, lat:16.1037247, lng:108.2640959,
+    address:'11 Lê Văn Lương, Sơn Trà, Đà Nẵng',
+    desc:'선짜반도로 올라가는 길목의 정원형 라운지 레스토랑. 나무와 정원에 둘러싸인 좌석과 등불이 어울려 분위기가 좋고, 베트남 요리와 양식·커피를 함께 낸다. 린응사에 들르기 전후 식사나 커피로 묶기 좋다.',
+    hours:'매일 09:30–22:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'지붕 있는 라운지 좌석 · 비 오는 날 OK',
+    langs:['베트남어','영어 메뉴'], price:'1인 15만~25만동대',
+    phone:'+84 236 3919 188', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_son_tra_retreat.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'faifo-coffee', name:'Faifo Coffee', kr:'파이포 커피', region:'hoian', category:'Cafe',
+    badge:'NEW', likes:28, lat:15.877208, lng:108.3281008,
+    address:'130 Trần Phú, Old Town, Hội An, Đà Nẵng',
+    desc:'호이안 구시가 한복판의 루프탑 카페. 기와지붕 너머로 구시가가 한눈에 보여 사진 찍는 사람이 많고, 코코넛 커피와 과일차가 인기다. 루프탑은 비가 오면 닫을 수 있으니 실내 좌석을 이용하자.',
+    hours:'매일 07:30–21:30', noBreak:true, closed:'연중무휴',
+    rainy:'partial', rainyNote:'루프탑은 우천 시 닫을 수 있음 · 실내 좌석 이용',
+    langs:['베트남어','영어 메뉴'], price:'5만~7만동대',
+    phone:'+84 966 661 981', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_faifo_coffee.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:true, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'precious-heritage', name:'Precious Heritage Art Gallery Museum', kr:'프레셔스 헤리티지', region:'hoian', category:'Attraction',
+    badge:'NEW', likes:24, lat:15.8771398, lng:108.3342634,
+    address:'26 Đ. Phan Bội Châu, Hội An, Đà Nẵng',
+    desc:'베트남 소수민족의 전통 의상과 장신구, 초상 사진을 모은 갤러리형 박물관. 프랑스 사진작가 레한(Réhahn)이 세웠고, 2층 전시실이 모두 실내라 비 오는 날 호이안에서 보내기 좋다.',
+    hours:'매일 08:00–20:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 전시실 · 비 오는 날 OK',
+    langs:['베트남어','영어 안내'], price:'무료 관람 (기부 권장)',
+    phone:'+84 949 820 698', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_precious_heritage.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'yaly-couture', name:'Yaly Couture Signature', kr:'얄리 꾸뛰르', region:'hoian', category:'Shopping',
+    badge:'NEW', likes:22, lat:15.876425, lng:108.3295253,
+    address:'47 Nguyễn Thái Học, Old Town, Hội An, Đà Nẵng',
+    desc:'호이안의 오래된 맞춤 양장점. 노란 회벽 건물의 본점에서 아오자이·정장·드레스를 맞춤 제작하며, 원단 고르기부터 가봉까지 며칠이 걸리니 호이안 일정 초반에 상담을 잡는 게 좋다.',
+    hours:'매일 08:00–21:30', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 매장 · 비 오는 날 OK',
+    langs:['베트남어','영어'], price:'품목·원단에 따라 상이 · 현장 상담',
+    phone:'', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_yaly_couture.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'serene-spa', name:'Serene Spa & Massage - Hoi An Garden Branch', kr:'세린 스파', region:'hoian', category:'Wellness',
+    badge:'NEW', likes:30, lat:15.878714, lng:108.3321983,
+    address:'06 Hoàng Diệu, Hội An, Đà Nẵng',
+    desc:'호이안 구시가 동쪽, 노란 회벽 저택을 고쳐 만든 스파. 정원과 타일 마당이 있는 건물에서 베트남 허브 마사지·풋 마사지를 받을 수 있고, 밤 10시까지 열어 호이안 야시장 뒤 마무리 코스로 좋다.',
+    hours:'매일 10:00–22:00', noBreak:true, closed:'연중무휴',
+    rainy:'ok', rainyNote:'실내 스파 · 비 오는 날 OK',
+    langs:['베트남어','영어'], price:'시술별 상이 · 전화 예약',
+    phone:'+84 888 183 368', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_serene_spa.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  },
+  {
+    id:'an-bang-beach', name:'Bãi biển An Bàng', kr:'안방 해변', region:'hoian', category:'Attraction',
+    badge:'NEW', likes:26, lat:15.9136072, lng:108.3406489,
+    address:'Đ. Hai Bà Trưng, Hội An Tây, Hội An, Đà Nẵng',
+    desc:'호이안 시내에서 차로 10분 거리의 해변. 구시가보다 한산하고, 야자수와 볏짚 파라솔이 늘어선 모래사장이 완만하다. 해변 카페와 선베드가 많아 오전 수영이나 일몰 산책 코스로 좋다.',
+    hours:'24시간 개방 (수영은 주간 권장)', noBreak:true, closed:'연중무휴',
+    rainy:'no', rainyNote:'야외 해변 · 비 오는 날엔 구시가 실내 추천',
+    langs:['베트남어','영어 안내판'], price:'무료 (선베드·카페 이용료 별도)',
+    phone:'', chat:'', zalo:'', messenger:'', kakao:'',
+    photo:'assets/photo_an_bang_beach.jpg', photoNote:'대표 이미지 · Google Maps',
+    editor:false, verifiedAt:'2026-12-20', localTip:'', checkedBy:'현지 체크 대기'
+  }
+];
+
+/* =====================================================================
+   [2-B] 1분 일정표 — 코스 3가지
+   각 step의 spot 값은 위 SPOTS의 id와 1:1로 연결됩니다.
+   ===================================================================== */
+const ITINERARIES = [
+  {
+    id:'rainy', emoji:'☔', title:'비 오는 날 실내 코스', sub:'한시장·시내 하루 코스 — 우천에도 젖지 않는 동선', tag:'하루 · 6곳', region:'hancity',
+    steps:[
+      {time:'09:30', spot:'cham-museum',   note:'실내 전시관에서 참파 석조 유물 보기'},
+      {time:'12:00', spot:'pizza4ps',      note:'한강 뷰 점심 피자'},
+      {time:'14:00', spot:'cong-bach-dang', note:'한강 바라보며 코코넛 커피'},
+      {time:'15:30', spot:'cho-han',       note:'지붕 있는 시장에서 기념품 쇼핑'},
+      {time:'18:00', spot:'banh-xeo-ba-duong', note:'다낭 대표 반쎄오 저녁'},
+      {time:'20:00', spot:'oani-spa',      note:'비 오는 날 마무리는 미케비치 스파'}
+    ]
+  },
+  {
+    id:'first', emoji:'🧭', title:'첫 다낭 3박4일 핵심 코스', sub:'도착일부터 귀국일까지 — 처음 다낭이라면 이 순서로', tag:'3박 4일 · 15곳', region:'all',
+    steps:[
+      {day:'DAY 1 · 도착일', time:'16:00', spot:'my-khe-beach',   note:'숙소 체크인 후 미케비치 첫 산책'},
+      {time:'18:30', spot:'hai-san-be-man', note:'수조에서 직접 고르는 해산물 첫 저녁'},
+      {time:'20:30', spot:'cau-rong',       note:'주말 밤 불·물 쇼 (보통 21:00경)'},
+      {day:'DAY 2 · 시내', time:'10:00', spot:'thia-go',          note:'미쉐린 빕구르망 점심'},
+      {time:'12:30', spot:'cho-han',        note:'한시장에서 커피·기념품·맞춤옷'},
+      {time:'14:30', spot:'cong-bach-dang', note:'한강 뷰 카페에서 휴식'},
+      {time:'18:00', spot:'banh-xeo-ba-duong', note:'현지인이 줄 서는 반쎄오 저녁'},
+      {day:'DAY 3 · 호이안', time:'08:30', spot:'banh-mi-phuong', note:'호이안 아침 반미'},
+      {time:'10:00', spot:'chua-cau',       note:'호이안 상징 일본 다리'},
+      {time:'11:30', spot:'faifo-coffee',   note:'기와지붕 뷰 루프탑 커피'},
+      {time:'14:00', spot:'precious-heritage', note:'비 와도 좋은 실내 갤러리'},
+      {time:'18:30', spot:'reaching-out',   note:'조용한 티하우스 저녁 차 (20:00 마감)'},
+      {day:'DAY 4 · 선짜 → 공항', time:'08:30', spot:'linh-ung', note:'관세음보살상과 선짜 바다 전망'},
+      {time:'10:30', spot:'son-tra-peninsula', note:'해안도로 드라이브'},
+      {time:'12:30', spot:'bep-cuon',       note:'공항 가기 전 마지막 베트남 가정식'}
+    ]
+  },
+  {
+    id:'anthuong', emoji:'🥂', title:'안트엉·미케비치 1일 먹방·스파 코스', sub:'걸어 다니는 하루 — 커피 → 점심 → 스파 → 쇼핑 → 저녁', tag:'하루 · 7곳', region:'anthuong',
+    steps:[
+      {time:'08:00', spot:'my-khe-beach',    note:'미케비치 아침 산책'},
+      {time:'09:00', spot:'xliii-coffee',    note:'43 팩토리 스페셜티 커피로 아침 커피'},
+      {time:'11:30', spot:'com-nha-linh',    note:'베트남 가정식 점심'},
+      {time:'13:30', spot:'nguon-spa',       note:'응우온 스파에서 마사지로 피로 풀기'},
+      {time:'16:30', spot:'danang-souvenir', note:'기념품·문구 쇼핑'},
+      {time:'18:00', spot:'bep-cuon',        note:'미케비치 뒤편 인기 가정식 저녁'},
+      {time:'20:00', spot:'cong-an-thuong',  note:'꽁 카페 코코넛 커피로 마무리'}
+    ]
   }
 ];
 
@@ -1167,6 +1584,80 @@ function goSpots(opts){
 }
 
 /* =====================================================================
+   [6-B] 1분 일정표 (타임라인 → 스팟 상세·지도 연결)
+   ===================================================================== */
+function planThumbHTML(id){
+  const s = spotById(id); if (!s) return '';
+  return s.photo
+    ? `<img src="${s.photo}" alt="" loading="lazy">`
+    : `<div class="cover-art ${CATS[s.category].cls}"><span class="cover-emoji" style="font-size:26px">${CATS[s.category].emoji}</span></div>`;
+}
+function planStepHTML(st, idx, total){
+  const s = spotById(st.spot); if (!s) return '';
+  const cls = 'plan-step' + (idx === 0 ? ' first' : '') + (idx === total - 1 ? ' last' : '');
+  const dayRow = st.day ? `<li class="plan-day">${esc(st.day)}</li>` : '';
+  return `${dayRow}<li class="${cls}">
+      <span class="plan-time en">${esc(st.time)}</span>
+      <span class="plan-rail"><span class="plan-dot"></span></span>
+      <div class="plan-step-card" role="button" tabindex="0" onclick="openSpot('${s.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openSpot('${s.id}')}" aria-label="${esc(s.name)} 상세 카드 열기">
+        <span class="plan-thumb">${planThumbHTML(s.id)}</span>
+        <span class="plan-step-txt"><b>${esc(s.kr || s.name)}</b><small>${esc(st.note)} · ${REGION_MAP[s.region].name}</small></span>
+        <button class="plan-mapbtn" onclick="event.stopPropagation(); goMapSpot('${s.id}')" aria-label="${esc(s.name)} 지도에서 보기" title="지도에서 보기">📍</button>
+      </div>
+    </li>`;
+}
+function planHTML(p){
+  const steps = p.steps.map((st, i) => planStepHTML(st, i, p.steps.length)).join('');
+  const regionName = p.region === 'all' ? '다낭·호이안 전체' : REGION_MAP[p.region].name;
+  return `<article class="plan-card p-${p.id}" id="plan-${p.id}">
+    <header class="plan-top">
+      <h2 class="plan-title"><span class="plan-emoji" aria-hidden="true">${p.emoji}</span>${esc(p.title)}</h2>
+      <p class="plan-sub">${esc(p.sub)}</p>
+      <div class="plan-meta">
+        <span class="plan-chip">${esc(p.tag)}</span>
+        <span class="plan-chip">🗺️ ${esc(regionName)}</span>
+        <button class="plan-mapall" onclick="goPlanMap('${p.id}')">코스 지도로 보기</button>
+      </div>
+    </header>
+    <ol class="plan-steps">${steps}</ol>
+  </article>`;
+}
+function renderPlan(){
+  const list = document.getElementById('planList');
+  if (list) list.innerHTML = ITINERARIES.map(planHTML).join('');
+  const teaser = document.getElementById('planTeaser');
+  if (teaser) teaser.innerHTML = ITINERARIES.map(p => `<button class="plan-tease" onclick="switchTab('plan'); scrollToId('plan-${p.id}')">
+      <span class="tl-emoji" aria-hidden="true">${p.emoji}</span>
+      <span class="tl-txt"><b>${esc(p.title)}</b><small>${esc(p.sub)}</small></span>
+      <span class="arrow">›</span>
+    </button>`).join('');
+}
+function goMapSpot(id){
+  const s = spotById(id); if (!s) return;
+  closeSpot();
+  state.mapRegion = 'all';
+  renderFilterChips();
+  switchTab('map');
+  ensureMap();
+  setTimeout(() => {
+    if (state.leafletReady && state.map) refreshMapMarkers(true);
+    else renderFallbackMap();
+    selectMapSpot(id);
+  }, 140);
+}
+function goPlanMap(planId){
+  const p = ITINERARIES.find(x => x.id === planId); if (!p) return;
+  state.mapRegion = p.region;
+  renderFilterChips();
+  switchTab('map');
+  ensureMap();
+  setTimeout(() => {
+    if (state.leafletReady && state.map) refreshMapMarkers(true);
+    else renderFallbackMap();
+  }, 140);
+}
+
+/* =====================================================================
    [7] 좋아요(Like) 토글
    ===================================================================== */
 function toggleLike(id, ev){
@@ -1226,11 +1717,13 @@ function openSpot(id){
         <div class="info-row"><span class="k">⏰ 영업시간</span><span class="v">${esc(s.hours)}<small>브레이크타임 ${s.noBreak ? '없음' : '있음/확인 필요'} · 휴무 ${esc(s.closed)}</small></span></div>
         <div class="info-row"><span class="k">📍 주소</span><span class="v">${esc(s.address)}</span></div>
         <div class="info-row"><span class="k">💵 가격대</span><span class="v">${esc(s.price)}</span></div>
+        <div class="info-row"><span class="k">📝 현지 팁</span><span class="v">${s.localTip ? esc(s.localTip) : '<span class="local-pending">현지 체크 대기 중 — 확인되는 대로 업데이트</span>'}</span></div>
       </div>
 
       <div class="detail-actions">
         <button class="btn-primary" onclick="openAsk('${s.id}')">💬 Zalo / 메신저로 바로 물어보기</button>
         <button class="btn-outline" onclick="openMapLink('${s.id}')">📍 구글맵 열기</button>
+        <button class="btn-outline" onclick="goMapSpot('${s.id}')">🗺️ 다낭픽 지도에서 보기</button>
       </div>
 
       <div class="aff-slot">
@@ -1238,7 +1731,7 @@ function openSpot(id){
         <button class="btn-agoda" onclick="openAff('agoda','${isAgg ? s.region : 'default'}')">🏨 이 동네 숙소 최저가 보기 (아고다)</button>
         <p class="disclosure-line">이 포스팅/페이지는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
-      <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · 방문 전 구글맵·Zalo로 영업 여부를 다시 확인해 주세요.</p>
+      <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 구글맵·Zalo로 영업 여부를 다시 확인해 주세요.</p>
     </div>`;
   const overlay = document.getElementById('spotSheet');
   overlay.hidden = false;
@@ -1432,7 +1925,7 @@ function renderFallbackMap(){
     sontra:  {x:52, y:14, label:'🐉 선짜',        lx:76, ly:13},
     hoian:   {x:74, y:80, label:'🏯 호이안',      lx:50, ly:78}
   };
-  const offsets = [[-8.5,-4.5],[8.5,-4.5],[-8.5,6.5],[8.5,6.5]];
+  const offsets = [[-9,-5],[0,-6.5],[9,-5],[-10,1],[0,0],[10,1],[-9,7],[0,8],[9,7]];
   const idxInRegion = {};
   const pins = list.map(s => {
     const a = anchors[s.region] || {x:50,y:50};
@@ -1534,6 +2027,7 @@ function init(){
   renderFilterChips();
   renderSpotList();
   renderMarket();
+  renderPlan();
   // ESC로 시트 닫기
   window.addEventListener('resize', () => {
     if (state.tab === 'map'){ fitMapHeight(); if (state.leafletReady && state.map) state.map.invalidateSize(); }
