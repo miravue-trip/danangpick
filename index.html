@@ -150,7 +150,7 @@ img{display:block}
 .agoda-banner b{display:block; font-size:15.5px; font-weight:900; letter-spacing:-.02em; line-height:1.3}
 .agoda-banner p{margin:4px 0 12px; font-size:11.5px; opacity:.82}
 .agoda-banner .row{display:flex; gap:8px; flex-wrap:wrap}
-.agoda-banner button{border:none; border-radius:12px; padding:10px 13px; font-size:12px; font-weight:800}
+.agoda-banner button,.agoda-banner a.go{border:none; border-radius:12px; padding:10px 13px; font-size:12px; font-weight:800; text-decoration:none; display:inline-block; cursor:pointer}
 .agoda-banner .go{background:var(--coral); color:#fff}
 .agoda-banner .alt{background:rgba(255,255,255,.14); color:#fff; border:1px solid rgba(255,255,255,.25)}
 
@@ -303,7 +303,7 @@ img{display:block}
 .good .txt b{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; line-height:1.3}
 .good .txt small{display:block; font-size:11px; color:var(--muted); line-height:1.4; margin-top:2px}
 .good .btns{display:flex; flex-direction:column; gap:5px; flex:none}
-.aff-btn{border:none; border-radius:10px; padding:7px 9px; font-size:10.5px; font-weight:800; white-space:nowrap}
+.aff-btn{border:none; border-radius:10px; padding:7px 9px; font-size:10.5px; font-weight:800; white-space:nowrap; display:inline-block; text-decoration:none; text-align:center; cursor:pointer}
 .aff-btn.coupang{background:var(--coral); color:#fff}
 .aff-btn.naver{background:var(--green); color:#fff}
 .aff-btn.agoda{background:#3C4E9A; color:#fff}
@@ -394,7 +394,7 @@ img{display:block}
 }
 .btn-agoda{
   width:100%; border:none; border-radius:16px; padding:14px 16px; background:#3C4E9A; color:#fff; font-size:13.5px; font-weight:800;
-  display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 8px 18px rgba(60,78,154,.22);
+  display:flex; align-items:center; justify-content:center; gap:8px; box-shadow:0 8px 18px rgba(60,78,154,.22); text-decoration:none; box-sizing:border-box;
 }
 .aff-slot{border-top:1px dashed var(--line); padding-top:14px; margin-top:4px}
 .aff-slot .src-note{font-size:10.5px; color:var(--muted); font-weight:700; margin:0 0 8px; display:flex; align-items:center; gap:6px}
@@ -603,7 +603,7 @@ img{display:block}
         <b>이 동네 숙소 최저가 보기</b>
         <p>미케비치·한시장·안트엉·선짜·호이안 동네별로 숙소 가격을 비교해 보세요.</p>
         <div class="row">
-          <button class="go" onclick="openAff('agoda','default')">숙소 최저가 보기 →</button>
+          <a class="go" href="https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16440" target="_blank" rel="noopener noreferrer sponsored">숙소 최저가 보기 →</a>
           <button class="alt" onclick="switchTab('market'); scrollToId('sec-stay')">동네별로 고르기</button>
         </div>
       </div>
@@ -618,7 +618,7 @@ img{display:block}
     </section>
 
     <div class="disclosure-box">
-      이 포스팅/페이지는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.<br>
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
       스팟 영업시간·휴무는 2026-12-20 기준 공개 정보와 현장 제보로 정리했습니다. 방문 전 구글맵·Zalo로 다시 확인해 주세요.
     </div>
     <footer class="site-foot">
@@ -700,7 +700,7 @@ img{display:block}
         <h2>🧳 다낭 우기·여행 필수템 모음</h2><p>우비 · 방수팩 · 샤워기 필터 · eSIM</p>
       </div>
       <div class="goods-list" id="goodsList"></div>
-      <p class="disclosure-line">이 포스팅/페이지는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
     <section class="aff-block" id="sec-tours">
@@ -709,7 +709,7 @@ img{display:block}
         <h2>🎟️ 다낭 투어·스파·픽업 예약</h2><p>바나힐 · 호이안 투어 · 스파 · 공항 픽업</p>
       </div>
       <div class="goods-list" id="tourList"></div>
-      <p class="disclosure-line">이 포스팅/페이지는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
     <section class="aff-block" id="sec-stay">
@@ -718,11 +718,11 @@ img{display:block}
         <h2>🏨 이 동네 숙소 최저가 보기</h2><p>동네를 고르면 아고다 최저가로 이동</p>
       </div>
       <div class="region-aff-list" id="stayList"></div>
-      <p class="disclosure-line">이 포스팅/페이지는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+      <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </section>
 
     <div class="disclosure-box">
-      이 포스팅/페이지는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.<br>
+      이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br>
       상품 가격·재고·예약 조건은 링크를 연 시점의 판매처 기준입니다.
     </div>
     <footer class="site-foot">
@@ -783,23 +783,23 @@ const AFFILIATE_LINKS = {
   // ── 1) 아고다 파트너스 (동네별 숙소 최저가) ─────────────────────────
   // 예: https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946553&hl=ko-kr&city=16440
   agoda: {
-    default: "",   // 홈 배너 "이 동네 숙소 최저가 보기"
-    mykhe:   "",   // 미케비치
-    hancity: "",   // 한시장·시내
-    anthuong:"",   // 안트엉
-    sontra:  "",   // 선짜
-    hoian:   ""    // 호이안
+    default: "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16440",                                           // 다낭 전체 (Text Links 도구 생성)
+    mykhe:   "https://www.agoda.com/partners/partnersearch.aspx?cid=1946178&hl=ko-kr&poi=142798&pcs=5",                                    // 미케 비치 (My Khe Beach)
+    hancity: "https://www.agoda.com/partners/partnersearch.aspx?cid=1946178&hl=ko-kr&hotelArea=94169&city=16440&pcs=5",                     // 하이쩌우 (Han Market·시내)
+    anthuong:"https://www.agoda.com/partners/partnersearch.aspx?cid=1946178&hl=ko-kr&poi=24357&pcs=5",                                      // 박미안 비치 = 안트엉 (Bac My An Beach)
+    sontra:  "https://www.agoda.com/partners/partnersearch.aspx?cid=1946178&hl=ko-kr&poi=1519063&pcs=5",                                    // 선짜 야시장 (Son Tra Night Market)
+    hoian:   "https://www.agoda.com/partners/partnersearch.aspx?pcs=1&cid=1946178&hl=ko-kr&city=16552"                                            // 호이안
   },
 
   // ── 2) 쿠팡 파트너스 (다낭 우기·여행 필수템) ────────────────────────
   // 예: https://link.coupang.com/a/XXXXXXXX
   coupang: {
-    raincoat:    "",  // 우비·판초
-    drybag:      "",  // 방수팩
-    showerFilter:"",  // 샤워기 필터
-    esim:        "",  // 베트남 eSIM
-    adapter:     "",  // 220V 멀티어댑터
-    medicine:    ""   // 상비약·모기퇴치
+    raincoat:    "https://link.coupang.com/a/jDyWPN6p64",  // 우비·판초 — 단다니 판초 우의 (로켓배송)
+    drybag:      "https://link.coupang.com/a/jDyYPD8UCW",  // 방수팩 — 신지모루 IPX8 4중잠금 슬림 포켓 스마트폰 방수팩 (로켓배송)
+    showerFilter:"https://link.coupang.com/a/jDyZ4YrUmi",  // 샤워기 필터 — 워터힐러 프리미엄 석회수 여행용 샤워기 필터 (로켓배송)
+    esim:        "https://link.coupang.com/a/jDy052ukjk",  // 베트남 eSIM — 베트남 eSIM 모비폰 데이터 무제한 (다낭·나트랑 등)
+    adapter:     "https://link.coupang.com/a/jDy12iTpUi",  // 220V 멀티어댑터 — 홈플래닛 해외 여행용 멀티 어댑터 + 파우치 (로켓배송)
+    medicine:    "https://link.coupang.com/a/jDy3vAxt8K"   // 상비약·모기퇴치 — 정말싫다 모기 기피제 60ml 2개 (로켓배송)
   },
 
   // ── 3) 네이버 쇼핑 커넥트 (같은 상품의 네이버 링크, 선택) ──────────
@@ -1728,8 +1728,8 @@ function openSpot(id){
 
       <div class="aff-slot">
         <p class="src-note"><span class="aff-src src-agoda">아고다</span> ${r.name} 숙소 최저가</p>
-        <button class="btn-agoda" onclick="openAff('agoda','${isAgg ? s.region : 'default'}')">🏨 이 동네 숙소 최저가 보기 (아고다)</button>
-        <p class="disclosure-line">이 포스팅/페이지는 쿠팡 파트너스 및 제휴 마케팅 활동의 일환으로 이에 따른 일정액의 수수료를 제공받습니다.</p>
+        <a class="btn-agoda" href="${esc(affUrl('agoda', isAgg ? s.region : 'default'))}" target="_blank" rel="noopener noreferrer sponsored">🏨 이 동네 숙소 최저가 보기 (아고다)</a>
+        <p class="disclosure-line">이 포스팅은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
       </div>
       <p class="verified-note">${s.badge === 'Verified' ? '✓ Verified' : 'NEW'} · 정보 확인 ${s.verifiedAt} · ${esc(s.checkedBy || '현지 체크 대기')} · 방문 전 구글맵·Zalo로 영업 여부를 다시 확인해 주세요.</p>
     </div>`;
@@ -1974,7 +1974,8 @@ function openAff(kind, key){
 }
 function affBtn(kind, key, label, cls){
   const url = affUrl(kind, key);
-  return `<button class="aff-btn ${cls} ${url ? '' : 'slot'}" onclick="openAff('${kind}','${key}')" title="${url ? '' : '제휴 링크 준비 중'}">${label}</button>`;
+  if (url) return `<a class="aff-btn ${cls}" href="${esc(url)}" target="_blank" rel="noopener noreferrer sponsored">${label}</a>`;
+  return `<button class="aff-btn ${cls} slot" onclick="openAff('${kind}','${key}')" title="제휴 링크 준비 중">${label}</button>`;
 }
 function renderMarket(){
   // 준비물 (쿠팡 / 네이버 쇼핑)
